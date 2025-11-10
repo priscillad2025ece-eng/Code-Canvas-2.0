@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelMate – Explore Your World</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-image: linear-gradient(to bottom right, #c3e4fd, #f9f1ff, #fef6e4);
+      min-height: 100vh;
+    }
+    .overlay {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(5px);
+      border-radius: 1rem;
+    }
+    .gradient-card {
+      background: linear-gradient(135deg, #f9d423, #ff4e50);
+      color: white;
+    }
+    .gradient-header {
+      background: linear-gradient(to right, #00b4db, #0083b0);
+    }
+    .gradient-button {
+      background: linear-gradient(to right, #ff512f, #dd2476);
+    }
+    .gradient-button:hover {
+      background: linear-gradient(to right, #dd2476, #ff512f);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="gradient-header text-white p-5 text-center shadow-xl">
+    <div class="flex items-center justify-center gap-3">
+      <img src="https://cdn-icons-png.flaticon.com/512/201/201623.png" class="w-10 h-10" alt="TravelMate Logo">
+      <h1 class="text-4xl font-extrabold drop-shadow-lg">TravelMate</h1>
+    </div>
+    <p class="text-lg italic font-light">Your Journey Begins With Color ✈️</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="flex justify-center gap-8 py-4 bg-gradient-to-r from-pink-200 via-yellow-100 to-blue-200 font-semibold text-blue-900 shadow-md">
+    <a href="#home" class="hover:text-pink-700">Home</a>
+    <a href="#destinations" class="hover:text-yellow-700">Destinations</a>
+    <a href="#booking" class="hover:text-blue-700">Book Now</a>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home" class="overlay mx-4 mt-6 p-8 text-center shadow-lg">
+    <h2 class="text-3xl font-bold mb-3 text-pink-600">Welcome to TravelMate!</h2>
+    <p class="max-w-2xl mx-auto mb-6 text-gray-700">
+      Discover stunning destinations, enjoy amazing experiences, and make unforgettable memories with <b>TravelMate</b>.
+    </p>
+
+    <video controls autoplay loop muted class="w-full max-w-2xl mx-auto rounded-2xl shadow-xl mb-6 border-4 border-pink-400">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <p class="mb-2 font-medium text-indigo-700">Listen to Our Travel Tune 🎶</p>
+    <audio controls class="mx-auto">
+      <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+      Your browser does not support the audio tag.
+    </audio>
+  </section>
+
+  <!-- Destinations Section -->
+  <section id="destinations" class="overlay mx-4 my-8 p-8">
+    <h2 class="text-3xl font-bold text-center text-blue-600 mb-6">🌍 Explore Colorful Destinations</h2>
+
+    <div class="text-center mb-6">
+      <label for="regionFilter" class="font-semibold mr-2 text-gray-700">Filter by Region:</label>
+      <select id="regionFilter" class="border-2 border-blue-400 p-2 rounded-lg bg-white shadow-sm">
+        <option value="all">All</option>
+        <option value="asia">Asia</option>
+        <option value="europe">Europe</option>
+        <option value="america">America</option>
+      </select>
+    </div>
+
+    <div id="destinationCards" class="grid md:grid-cols-3 sm:grid-cols-2 gap-6 px-6">
+      <div class="card gradient-card shadow-lg p-4 rounded-2xl" data-region="asia">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" class="rounded-xl mb-2" alt="Bali">
+        <h3 class="text-xl font-bold">Bali, Indonesia</h3>
+        <p>🏝️ Tropical paradise with beaches, temples, and culture.</p>
+      </div>
+
+      <div class="card gradient-card shadow-lg p-4 rounded-2xl" data-region="europe">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34" class="rounded-xl mb-2" alt="Paris">
+        <h3 class="text-xl font-bold">Paris, France</h3>
+        <p>💞 The romantic city of lights and fashion.</p>
+      </div>
+
+      <div class="card gradient-card shadow-lg p-4 rounded-2xl" data-region="america">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48" class="rounded-xl mb-2" alt="New York">
+        <h3 class="text-xl font-bold">New York, USA</h3>
+        <p>🌆 The iconic skyline and endless adventures await.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="overlay mx-4 my-8 p-8">
+    <h2 class="text-3xl font-bold text-center text-purple-600 mb-6">📅 Book Your Adventure</h2>
+
+    <form id="bookingForm" class="max-w-md mx-auto bg-gradient-to-br from-pink-100 to-yellow-100 shadow-md p-6 rounded-2xl flex flex-col gap-4 border-2 border-pink-300">
+      <input type="text" id="name" placeholder="Full Name" class="border-2 border-pink-400 p-2 rounded" required>
+      <input type="email" id="email" placeholder="Email Address" class="border-2 border-yellow-400 p-2 rounded" required>
+      <input type="tel" id="phone" placeholder="Phone Number" class="border-2 border-blue-400 p-2 rounded" required>
+
+      <select id="destination" class="border-2 border-purple-400 p-2 rounded" required>
+        <option value="">Select Destination</option>
+        <option value="Bali">Bali</option>
+        <option value="Paris">Paris</option>
+        <option value="New York">New York</option>
+      </select>
+
+      <button type="submit" class="gradient-button text-white py-2 rounded font-semibold shadow-md">
+        Confirm Booking
+      </button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white text-center py-4 mt-10 rounded-t-2xl shadow-lg">
+    <p>© 2025 TravelMate | Designed with 💖 for Code & Canvas 2.0</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Destination Filter
+    document.addEventListener('DOMContentLoaded', () => {
+      const filter = document.getElementById('regionFilter');
+      const cards = document.querySelectorAll('.card');
+
+      filter.addEventListener('change', () => {
+        const selected = filter.value;
+        cards.forEach(card => {
+          card.style.display = (selected === 'all' || card.dataset.region === selected)
+            ? 'block' : 'none';
+        });
+      });
+
+      // Booking Form Validation + Confirmation
+      const form = document.getElementById('bookingForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const destination = document.getElementById('destination').value;
+
+        if (!name || !email || !phone || !destination) {
+          alert("⚠️ Please fill out all fields before submitting.");
+          return;
+        }
+
+        alert(`🎉 Booking Confirmed!\n\nThank you ${name}, your colorful trip to ${destination} is confirmed!`);
+        form.reset();
+      });
+    });
+  </script>
+
+</body>
+</html>
